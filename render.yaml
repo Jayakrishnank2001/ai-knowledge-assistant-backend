@@ -2,12 +2,12 @@ services:
   - type: web
     name: ai-knowledge-assistant-backend
     env: node
-    buildCommand: npm install
-    startCommand: npm run start
+    buildCommand: npm install && npm run build
+    startCommand: node dist/main
     envVars:
       - key: PORT
         value: 3001
       - key: NODE_OPTIONS
-        value: --max-old-space-size=256
+        value: --max-old-space-size=192
     healthCheckPath: /api/health
     autoDeploy: false
